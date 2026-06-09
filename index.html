@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saúde Completa — Sua Jornada de Bem-Estar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #0a0f1e;
+    --dark2: #111827;
+    --dark3: #1f2937;
+    --gold: #c9a84c;
+    --gold2: #e8c96d;
+    --white: #f8f9fa;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --radius: 18px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  .logo span { color: var(--white); font-weight: 300; }
+  nav { display: flex; gap: 8px; align-items: center; }
+  nav a {
+    color: var(--text-muted); font-size: 13px; font-weight: 500;
+    text-decoration: none; padding: 8px 16px; border-radius: 50px;
+    transition: all .2s;
+  }
+  nav a:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+  .nav-cta {
+    background: var(--gold) !important; color: var(--dark) !important;
+    font-weight: 700 !important; padding: 10px 22px !important;
+  }
+  .nav-cta:hover { background: var(--gold2) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 30px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(46,125,50,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(21,101,192,0.07) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-content { position: relative; max-width: 800px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 8px 20px;
+    border-radius: 50px; margin-bottom: 32px;
+    animation: fadeDown .8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 700; line-height: 1.05;
+    color: var(--white); margin-bottom: 24px;
+    animation: fadeDown .8s .1s ease both;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    font-size: 1.1rem; color: var(--text-muted);
+    max-width: 520px; margin: 0 auto 44px;
+    font-weight: 300; line-height: 1.8;
+    animation: fadeDown .8s .2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown .8s .3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--dark); font-weight: 700; font-size: 0.95rem;
+    padding: 16px 36px; border-radius: 50px;
+    text-decoration: none; letter-spacing: 0.5px;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+    transition: all .3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.45); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white); font-weight: 500; font-size: 0.95rem;
+    padding: 16px 36px; border-radius: 50px;
+    text-decoration: none; transition: all .3s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); }
+
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    margin-top: 60px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    animation: fadeDown .8s .4s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── SEÇÕES ── */
+  section { padding: 100px 30px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 14px; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-sub {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 560px; font-weight: 300; line-height: 1.8;
+    margin-bottom: 60px;
+  }
+
+  /* ── GUIA GRATUITO ── */
+  .free-section {
+    background: linear-gradient(135deg, rgba(46,125,50,0.12), rgba(46,125,50,0.04));
+    border-top: 1px solid rgba(46,125,50,0.2);
+    border-bottom: 1px solid rgba(46,125,50,0.2);
+  }
+  .free-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .free-badge-wrap {
+    position: relative;
+  }
+  .free-book {
+    background: linear-gradient(135deg, #1B5E20, #2E7D32);
+    border-radius: 20px; padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(46,125,50,0.3), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative; overflow: hidden;
+  }
+  .free-book::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.1), transparent 60%);
+  }
+  .free-book .vol-label {
+    background: rgba(255,255,255,0.15); color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; padding: 6px 16px;
+    border-radius: 50px; display: inline-block; margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.2); position: relative;
+  }
+  .free-book h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 700; color: #fff;
+    line-height: 1.2; margin-bottom: 10px; position: relative;
+  }
+  .free-book h3 em { color: #A5D6A7; font-style: italic; }
+  .free-book p { color: rgba(255,255,255,0.75); font-size: 0.9rem; position: relative; margin-bottom: 28px; }
+  .free-chapters { list-style: none; text-align: left; position: relative; }
+  .free-chapters li {
+    color: rgba(255,255,255,0.85); font-size: 13px;
+    padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .free-chapters li::before { content: '✓'; color: #A5D6A7; font-weight: 700; flex-shrink: 0; }
+  .free-tag {
+    position: absolute; top: -14px; right: 20px;
+    background: var(--gold); color: var(--dark);
+    font-size: 12px; font-weight: 700; padding: 6px 16px;
+    border-radius: 50px; letter-spacing: 1px;
+  }
+  .free-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.2; margin-bottom: 20px;
+  }
+  .free-text h2 em { color: #66BB6A; font-style: italic; }
+  .free-text p { color: var(--text-muted); font-size: 0.97rem; line-height: 1.8; margin-bottom: 16px; font-weight: 300; }
+  .free-form { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+  .free-form input {
+    flex: 1; min-width: 200px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white); padding: 14px 20px;
+    border-radius: 50px; font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    outline: none; transition: border .2s;
+  }
+  .free-form input:focus { border-color: #66BB6A; }
+  .free-form input::placeholder { color: var(--text-muted); }
+  .btn-green {
+    background: linear-gradient(135deg, #2E7D32, #43A047);
+    color: #fff; font-weight: 700; font-size: 0.9rem;
+    padding: 14px 28px; border-radius: 50px;
+    border: none; cursor: pointer; white-space: nowrap;
+    transition: all .3s; font-family: 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 8px 24px rgba(46,125,50,0.3);
+  }
+  .btn-green:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(46,125,50,0.45); }
+
+  /* ── PRODUTOS ── */
+  .products-section { background: var(--dark2); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--dark3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all .3s;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.25);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .product-header {
+    padding: 36px 32px 28px;
+    position: relative; overflow: hidden;
+  }
+  .product-header::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 0%, rgba(255,255,255,0.07), transparent 70%);
+  }
+  .product-vol {
+    font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
+    margin-bottom: 12px; display: block; position: relative; z-index: 1;
+  }
+  .product-emoji { font-size: 2.5rem; display: block; margin-bottom: 14px; position: relative; z-index: 1; }
+  .product-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 700; color: #fff;
+    line-height: 1.2; position: relative; z-index: 1;
+  }
+  .product-body { padding: 0 32px 28px; flex: 1; display: flex; flex-direction: column; }
+  .product-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; font-weight: 300; }
+  .product-topics { list-style: none; margin-bottom: 24px; flex: 1; }
+  .product-topics li {
+    font-size: 12.5px; color: rgba(255,255,255,0.7);
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; gap: 8px;
+  }
+  .product-topics li::before { content: '→'; opacity: 0.5; flex-shrink: 0; }
+  .product-footer {
+    padding: 20px 32px 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .product-price span { font-size: 14px; color: var(--text-muted); font-family: 'Plus Jakarta Sans', sans-serif; display: block; font-weight: 300; margin-top: 2px; }
+  .btn-buy {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-weight: 700; font-size: 13px;
+    padding: 12px 22px; border-radius: 50px;
+    text-decoration: none; transition: all .3s; white-space: nowrap;
+  }
+  .btn-buy:hover {
+    background: var(--gold); color: var(--dark);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.3);
+  }
+  .badge-new {
+    position: absolute; top: 16px; right: 16px; z-index: 2;
+    background: var(--gold); color: var(--dark);
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+  }
+  .badge-hot {
+    position: absolute; top: 16px; right: 16px; z-index: 2;
+    background: #E53935; color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+  }
+
+  /* ── PACOTE ── */
+  .package-section { background: var(--dark); }
+  .package-card {
+    background: linear-gradient(135deg, #0d1b2e, #0a1628);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(201,168,76,0.1);
+    max-width: 900px; margin: 0 auto;
+  }
+  .package-top {
+    padding: 60px 60px 48px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.1), transparent 70%);
+    text-align: center; position: relative;
+  }
+  .package-crown { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .package-label {
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 8px 20px; border-radius: 50px; display: inline-block; margin-bottom: 20px;
+  }
+  .package-top h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700;
+    color: var(--white); line-height: 1.2; margin-bottom: 14px;
+  }
+  .package-top h2 em { color: var(--gold); font-style: italic; }
+  .package-top p { color: var(--text-muted); font-size: 1rem; font-weight: 300; line-height: 1.7; }
+  .package-vols {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px; padding: 0 60px 48px;
+  }
+  .pkg-vol {
+    border-radius: 12px; padding: 16px 18px;
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .pkg-vol-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+  .pkg-vol-info { font-size: 13px; }
+  .pkg-vol-info strong { color: var(--white); display: block; font-weight: 600; }
+  .pkg-vol-info span { color: var(--text-muted); font-size: 11px; }
+  .package-bottom {
+    padding: 40px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+    background: rgba(0,0,0,0.2);
+  }
+  .package-price-wrap {}
+  .package-price-old {
+    font-size: 14px; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px;
+  }
+  .package-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .package-price-note { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .btn-package {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--dark); font-weight: 700; font-size: 1rem;
+    padding: 18px 48px; border-radius: 50px;
+    text-decoration: none; letter-spacing: 0.5px;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+    transition: all .3s;
+  }
+  .btn-package:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(201,168,76,0.5); }
+
+  /* ── COMO FUNCIONA ── */
+  .how-section { background: var(--dark2); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .step-card {
+    background: var(--dark3); border-radius: var(--radius);
+    padding: 36px 28px; border: 1px solid rgba(255,255,255,0.06);
+    position: relative; transition: all .3s;
+  }
+  .step-card:hover { border-color: rgba(201,168,76,0.2); transform: translateY(-4px); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 700; color: rgba(201,168,76,0.15);
+    line-height: 1; margin-bottom: 16px; display: block;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+  .step-card h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .step-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── CONTATO ── */
+  .contact-section {
+    background: linear-gradient(135deg, #0a0f1e, #111827);
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 24px; padding: 60px;
+    text-align: center; max-width: 700px; margin: 0 auto;
+  }
+  .contact-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
+    color: var(--white); margin-bottom: 14px; line-height: 1.2;
+  }
+  .contact-card h2 em { color: var(--gold); font-style: italic; }
+  .contact-card p { color: var(--text-muted); font-size: 0.97rem; line-height: 1.8; margin-bottom: 36px; font-weight: 300; }
+  .whats-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--gold);
+    display: block; margin-bottom: 12px; letter-spacing: 1px;
+  }
+  .whats-msg {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted); font-size: 13px; font-style: italic;
+    padding: 12px 24px; border-radius: 50px; display: inline-block; margin-bottom: 28px;
+  }
+  .btn-whats {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff; font-weight: 700; font-size: 1rem;
+    padding: 16px 40px; border-radius: 50px; text-decoration: none;
+    box-shadow: 0 8px 28px rgba(37,211,102,0.3); transition: all .3s;
+  }
+  .btn-whats:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.45); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050810; padding: 40px 30px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    text-align: center;
+  }
+  footer .logo { display: block; margin-bottom: 14px; font-size: 1.4rem; }
+  footer p { color: rgba(255,255,255,0.25); font-size: 12px; line-height: 1.8; max-width: 500px; margin: 0 auto; }
+
+  /* ── ANIMAÇÕES ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVO ── */
+  @media(max-width: 768px) {
+    header { padding: 14px 20px; }
+    nav a:not(.nav-cta) { display: none; }
+    .free-inner { grid-template-columns: 1fr; gap: 40px; }
+    .package-top, .package-vols, .package-bottom { padding-left: 28px; padding-right: 28px; }
+    .package-bottom { flex-direction: column; text-align: center; }
+    .contact-card { padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">Saúde <span>Completa</span></a>
+  <nav>
+    <a href="#gratuito">Guia Grátis</a>
+    <a href="#ebooks">Ebooks</a>
+    <a href="#pacote">Pacote</a>
+    <a href="#contato" class="nav-cta">Falar Comigo</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Série Saúde Completa</div>
+    <h1>Cuide da sua<br><em>saúde de verdade</em></h1>
+    <p>Guias práticos, baseados em ciência e escritos para quem quer resultados reais — sem complicação e sem dietas radicais.</p>
+    <div class="hero-btns">
+      <a href="#gratuito" class="btn-primary">Pegar guia gratuito</a>
+      <a href="#ebooks" class="btn-secondary">Ver todos os ebooks →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">7</span>
+        <span class="stat-label">Volumes</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">56</span>
+        <span class="stat-label">Seções</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Prático</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Acesso vitalício</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIA GRATUITO -->
+<section class="free-section" id="gratuito">
+  <div class="free-inner">
+    <div class="free-badge-wrap reveal">
+      <div class="free-tag">GRÁTIS</div>
+      <div class="free-book">
+        <div class="vol-label">Guia de Entrada</div>
+        <h3>Guia Completo<br><em>de Saúde</em></h3>
+        <p>Visão geral dos 7 pilares do bem-estar</p>
+        <ul class="free-chapters">
+          <li>Alimentação Saudável</li>
+          <li>Atividade Física</li>
+          <li>Sono de Qualidade</li>
+          <li>Saúde Mental</li>
+          <li>Prevenção e Check-ups</li>
+          <li>Saúde Cardiovascular</li>
+          <li>Hidratação e Saúde Renal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="free-text reveal">
+      <span class="section-label">Comece por aqui</span>
+      <h2>Seu primeiro passo para uma vida mais <em>saudável</em></h2>
+      <p>Receba gratuitamente o Guia Completo de Saúde — uma visão geral e prática dos 7 pilares essenciais do bem-estar.</p>
+      <p>Mais de 40 dicas práticas, cardápios, planos e estratégias que você pode aplicar ainda hoje.</p>
+      <div class="free-form">
+        <input type="text" placeholder="Seu nome" />
+        <input type="email" placeholder="Seu melhor e-mail" />
+        <button class="btn-green" onclick="window.open('https://drive.google.com/file/d/1X8Kd1DRIh3-eH7JsVyZ9xWTeX8ZbI7pI/view?usp=drivesdk', '_blank')">Quero grátis →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="how-section" id="como">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 60px;" class="reveal">
+      <span class="section-label">Como funciona</span>
+      <h2 class="section-title">Simples, <em>direto ao ponto</em></h2>
+      <p class="section-sub" style="margin:0 auto;">Do guia gratuito ao pacote completo — você escolhe o seu ritmo.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card reveal">
+        <span class="step-num">01</span>
+        <span class="step-icon">🎁</span>
+        <h4>Pegue o guia gratuito</h4>
+        <p>Cadastre seu e-mail e receba imediatamente o Guia Completo de Saúde sem pagar nada.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">02</span>
+        <span class="step-icon">📖</span>
+        <h4>Leia e aplique</h4>
+        <p>Aplique as dicas práticas do guia e sinta a diferença. Cada capítulo tem ações imediatas.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">03</span>
+        <span class="step-icon">🎯</span>
+        <h4>Aprofunde um tema</h4>
+        <p>Quer ir mais fundo? Compre o volume do tema que mais precisa — individualmente.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">04</span>
+        <span class="step-icon">🏆</span>
+        <h4>Ou pegue tudo de uma vez</h4>
+        <p>O Pacote Completo reúne todos os 7 volumes com desconto especial em um único acesso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EBOOKS INDIVIDUAIS -->
+<section class="products-section" id="ebooks">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:60px;">
+      <span class="section-label">Volumes individuais</span>
+      <h2 class="section-title">Escolha o tema que <em>você precisa agora</em></h2>
+      <p class="section-sub">Cada volume é um guia completo e aprofundado. Compre separadamente ou aproveite o pacote completo.</p>
+    </div>
+    <div class="products-grid">
+
+      <!-- VOL 1 -->
+      <div class="product-card reveal">
+        <div class="product-header" style="background:linear-gradient(135deg,#1B5E20,#2E7D32);">
+          <span class="badge-new">Novo</span>
+          <span class="product-vol">Volume 01</span>
+          <span class="product-emoji">🥦</span>
+          <h3 class="product-title">Alimentação Saudável</h3>
+        </div>
+        <div class="product-body">
+          <p class="product-desc">O guia definitivo para transformar sua relação com a comida — com ciência e praticidade.</p>
+          <ul class="product-topics">
+            <li>Os grupos alimentares essenciais</li>
+            <li>Como montar o prato ideal</li>
+            <li>Cardápio semanal completo</li>
+            <li>Lista de compras saudável</li>
+            <li>Mitos e verdades sobre nutrição</li>
+            <li>Como criar o hábito duradouro</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$19<span>acesso vitalício</span></div>
+          <a href="https://drive.google.com/file/d/1jwPvYpaTVZYeTHXHByieMF46jZAiKMWc/view?usp=drivesdk" target="_blank" class="btn-buy">Comprar →</a>
+        </div>
+      </div>
+
+      <!-- VOL 2 -->
+      <div class="product-card reveal">
+        <div class="product-header" style="background:linear-gradient(135deg,#0D47A1,#1565C0);">
+          <span class="product-vol">Volume 02</span>
+          <span class="product-emoji">💪</span>
+          <h3 class="product-title">Atividade Física</h3>
+        </div>
+        <div class="product-body">
+          <p class="product-desc">Do sedentarismo ao movimento — para começar, evoluir e nunca mais parar.</p>
+          <ul class="product-topics">
+            <li>Tipos de exercício e benefícios</li>
+            <li>Como começar do zero</li>
+            <li>3 planos de treino semanais</li>
+            <li>Exercícios sem academia</li>
+            <li>Aquecimento e recuperação</li>
+            <li>Como manter a constância</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$19<span>acesso vitalício</span></div>
+          <a href="https://drive.google.com/file/d/1FVlmE3bwwM39jwOxq5i3mETI56h_F2hp/view?usp=drivesdk" target="_blank" class="btn-buy">Comprar →</a>
+        </div>
+      </div>
+
+      <!-- VOL 3 -->
+      <div class="product-card reveal">
+        <div class="product-header" style="background:linear-gradient(135deg,#1A0050,#4527A0);">
+          <span class="product-vol">Volume 03</span>
+          <span class="product-emoji">🌙</span>
+          <h3 class="product-title">Sono de Qualidade</h3>
+        </div>
+        <div class="product-body">
+          <p class="product-desc">Durma profundamente, acorde com energia e transforme o sono no seu maior aliado.</p>
+          <ul class="product-topics">
+            <li>As fases do sono explicadas</li>
+            <li>Ritmo circadiano na prática</li>
+            <li>Higiene do sono completa</li>
+            <li>Rotina noturna passo a passo</li>
+            <li>Inimigos do sono — o que evitar</li>
+            <li>Técnicas para dormir melhor</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$19<span>acesso vitalício</span></div>
+          <a href="https://drive.google.com/file/d/13lxBQ8o1drRmMD8OYQ9-HLyrxv3iBw2X/view?usp=drivesdk" target="_blank" class="btn-buy">Comprar →</a>
+        </div>
+      </div>
+
+      <!-- VOL 4 -->
+      <div class="product-card reveal">
+        <div class="product-header" style="background:linear-gradient(135deg,#4A0020,#AD1457);">
+          <span class="product-vol">Volume 04</span>
+          <span class="product-emoji">🧠</span>
+          <h3 class="product-title">Saúde Mental</h3>
+        </div>
+        <div class="product-body">
+          <p class="product-desc">Cuide da sua mente, equilibre emoções e construa uma vida com mais leveza.</p>
+          <ul class="product-topics">
+            <li>Ansiedade e como gerenciar</li>
+            <li>Depressão — sinais e ajuda</li>
+            <li>6 práticas diárias de bem-estar</li>
+            <li>Relacionamentos saudáveis</li>
+            <li>Quando buscar terapia</li>
+            <li>Construindo resiliência</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$19<span>acesso vitalício</span></div>
+          <a href="https://drive.google.com/file/d/1OY_GSrS3vthDDyCy5XBNZbsjlXLmwovt/view?usp=drivesdk" target="_blank" class="btn-buy">Comprar →</a>
+        </div>
+      </div>
+
+      <!-- VOL 5 -->
+      <div class="product-card reveal">
+        <div class="product-header" style="background:linear-gradient(135deg,#BF360C,#E65100);">
+          <span class="product-vol">Volume 05</span>
+          <span class="product-emoji">🩺</span>
+          <h3 class="product-title">Prevenção e Check-ups</h3>
+        </div>
+        <div class="product-body">
+          <p class="product-desc">Detecte problemas cedo e viva mais — guia completo de exames e vacinas.</p>
+          <ul class="product-topics">
+            <li>Exames por faixa etária</li>
+            <li>Tabela de exames de sangue</li>
+            <li>Rastreio de câncer completo</li>
+            <li>Vacinação para adultos</li>
+            <li>Como ler seus resultados</li>
+            <li>Checklist anual de saúde</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$19<span>acesso vitalício</span></div>
+          <a href="https://drive.google.com/file/d/19eFKZh5bVoir8DT1sOZk9uzck_1OzN3K/view?usp=drivesdk" target="_blank" class="btn-buy">Comprar →</a>
+        </div>
+      </div>
+
+      <!-- VOL 6 -->
+      <div class="product-card reveal">
+        <div class="product-header" style="background:linear-gradient(135deg,#7F0000,#B71C1C);">
+          <span class="badge-hot">Popular</span>
+          <span class="product-vol">Volume 06</span>
+          <span class="product-emoji">❤️</span>
+          <h3 class="product-title">Saúde Cardiovascular</h3>
+        </div>
+        <div class="product-body">
+          <p class="product-desc">Proteja seu coração, previna infartos e AVC com hábitos simples do dia a dia.</p>
+          <ul class="product-topics">
+            <li>Fatores de risco — 9 tipos</li>
+            <li>Pressão arterial na prática</li>
+            <li>Colesterol e triglicérides</li>
+            <li>Reconhecer infarto e AVC</li>
+            <li>Dieta Mediterrânea completa</li>
+            <li>Exercício e frequência cardíaca</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$19<span>acesso vitalício</span></div>
+          <a href="https://drive.google.com/file/d/1S3CwZ2QP6OlLkLTqOBP6h2j-yGdK8YY6/view?usp=drivesdk" target="_blank" class="btn-buy">Comprar →</a>
+        </div>
+      </div>
+
+      <!-- VOL 7 -->
+      <div class="product-card reveal">
+        <div class="product-header" style="background:linear-gradient(135deg,#01478A,#0277BD);">
+          <span class="product-vol">Volume 07</span>
+          <span class="product-emoji">💧</span>
+          <h3 class="product-title">Hidratação e Saúde Renal</h3>
+        </div>
+        <div class="product-body">
+          <p class="product-desc">Hidrate-se corretamente e proteja seus rins — o guia completo sobre água e saúde renal.</p>
+          <ul class="product-topics">
+            <li>Quanto você precisa beber</li>
+            <li>Guia da cor da urina</li>
+            <li>12 bebidas avaliadas</li>
+            <li>Como os rins funcionam</li>
+            <li>Prevenção de doenças renais</li>
+            <li>Plano de hidratação diária</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">R$19<span>acesso vitalício</span></div>
+          <a href="https://drive.google.com/file/d/1boOOFTq6wRbwe-LuQ1wfxEaTPm-Bek0w/view?usp=drivesdk" target="_blank" class="btn-buy">Comprar →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PACOTE COMPLETO -->
+<section class="package-section" id="pacote">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; margin-bottom:50px;">
+      <span class="section-label">Melhor custo-benefício</span>
+      <h2 class="section-title">Leve a coleção <em>completa</em></h2>
+      <p class="section-sub" style="margin:0 auto;">Todos os 7 volumes em um único pacote com desconto especial — e acesso vitalício.</p>
+    </div>
+    <div class="package-card reveal">
+      <div class="package-top">
+        <span class="package-crown">👑</span>
+        <div class="package-label">Pacote Premium</div>
+        <h2>Série Saúde Completa<br><em>— Todos os 7 Volumes</em></h2>
+        <p>Um guia definitivo para cada pilar da sua saúde. Do café da manhã ao sono da noite — tudo coberto.</p>
+      </div>
+      <div class="package-vols">
+        <div class="pkg-vol" style="background:rgba(46,125,50,0.12);border-color:rgba(46,125,50,0.2);">
+          <div class="pkg-vol-num" style="background:#2E7D32;">1</div>
+          <div class="pkg-vol-info"><strong>Alimentação Saudável</strong><span>🥦 8 seções completas</span></div>
+        </div>
+        <div class="pkg-vol" style="background:rgba(21,101,192,0.12);border-color:rgba(21,101,192,0.2);">
+          <div class="pkg-vol-num" style="background:#1565C0;">2</div>
+          <div class="pkg-vol-info"><strong>Atividade Física</strong><span>💪 8 seções completas</span></div>
+        </div>
+        <div class="pkg-vol" style="background:rgba(69,39,160,0.12);border-color:rgba(69,39,160,0.2);">
+          <div class="pkg-vol-num" style="background:#4527A0;">3</div>
+          <div class="pkg-vol-info"><strong>Sono de Qualidade</strong><span>🌙 8 seções completas</span></div>
+        </div>
+        <div class="pkg-vol" style="background:rgba(173,20,87,0.12);border-color:rgba(173,20,87,0.2);">
+          <div class="pkg-vol-num" style="background:#AD1457;">4</div>
+          <div class="pkg-vol-info"><strong>Saúde Mental</strong><span>🧠 8 seções completas</span></div>
+        </div>
+        <div class="pkg-vol" style="background:rgba(230,81,0,0.12);border-color:rgba(230,81,0,0.2);">
+          <div class="pkg-vol-num" style="background:#E65100;">5</div>
+          <div class="pkg-vol-info"><strong>Prevenção e Check-ups</strong><span>🩺 8 seções completas</span></div>
+        </div>
+        <div class="pkg-vol" style="background:rgba(183,28,28,0.12);border-color:rgba(183,28,28,0.2);">
+          <div class="pkg-vol-num" style="background:#B71C1C;">6</div>
+          <div class="pkg-vol-info"><strong>Saúde Cardiovascular</strong><span>❤️ 8 seções completas</span></div>
+        </div>
+        <div class="pkg-vol" style="background:rgba(2,119,189,0.12);border-color:rgba(2,119,189,0.2);">
+          <div class="pkg-vol-num" style="background:#0277BD;">7</div>
+          <div class="pkg-vol-info"><strong>Hidratação e Saúde Renal</strong><span>💧 8 seções completas</span></div>
+        </div>
+      </div>
+      <div class="package-bottom">
+        <div class="package-price-wrap">
+          <div class="package-price-old">De R$133,00</div>
+          <div class="package-price">R$97</div>
+          <div class="package-price-note">Acesso vitalício a todos os volumes ✓</div>
+        </div>
+        <a href="https://drive.google.com/file/d/1mOhPBw8smZq4Q1wdSbsWy_mBh417PYSQ/view?usp=drivesdk" target="_blank" class="btn-package">Quero o pacote completo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO / WHATSAPP -->
+<section class="contact-section" id="contato">
+  <div class="section-inner">
+    <div class="contact-card reveal">
+      <h2>Pronto para transformar<br><em>sua saúde?</em></h2>
+      <p>Entre em contato pelo WhatsApp para adquirir qualquer ebook ou o pacote completo. Respondo rápido e entrego na hora.</p>
+      <span class="whats-num">(13) 99126-3894</span>
+      <div class="whats-msg">"Olá! Quero comprar o [nome do ebook ou pacote]"</div>
+      <br><br>
+      <a href="https://wa.me/5513991263894" target="_blank" class="btn-whats">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Saúde <span>Completa</span></a>
+  <p>Este conteúdo tem caráter educativo e não substitui avaliação médica ou de profissionais de saúde. Consulte sempre um especialista para orientações personalizadas.</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
